@@ -3,9 +3,15 @@ import datetime
 
 # Query 1 — all workouts
 def get_all_workouts():
+    import datetime
+    current_month = datetime.datetime.now().strftime("%Y-%m")
     connect = get_connection()
     cursor = connect.cursor()
-    cursor.execute("SELECT * FROM workouts ORDER BY date DESC")
+    cursor.execute("""
+    SELECT * FROM workouts 
+    WHERE strftime('%Y-%m', date) = ?
+    ORDER BY date ASC
+""", (current_month,))
     rows = cursor.fetchall()
     connect.close()
     return rows

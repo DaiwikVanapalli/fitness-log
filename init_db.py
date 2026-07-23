@@ -6,27 +6,31 @@ def seed_data():
     connect = get_connection()
     cursor = connect.cursor()
 
+    cursor.execute("DELETE FROM workouts")
+    cursor.execute("DELETE FROM exercises")
+    cursor.execute("DELETE FROM exercise_log")
+
     workouts = [
-        ("2026-06-01", "Gym", 45, 6000, 300, "Chest day"),
-        ("2026-06-02", "Run", 30, 5000, 250, "Morning run"),
-        ("2026-06-03", "Yoga", 40, 2000, 150, ""),
-        ("2026-06-04", "Gym", 50, 7000, 350, "Leg day"),
-        ("2026-06-05", "Run", 25, 4500, 200, ""),
-        ("2026-06-07", "Gym", 45, 6500, 320, "Back day"),
-        ("2026-06-08", "Yoga", 35, 2000, 140, ""),
-        ("2026-06-09", "Run", 30, 5000, 240, "Evening run"),
-        ("2026-06-10", "Gym", 60, 8000, 400, "Shoulder day"),
-        ("2026-06-11", "Run", 20, 3500, 180, ""),
-        ("2026-06-13", "Gym", 45, 6000, 310, "Chest day"),
-        ("2026-06-14", "Yoga", 40, 2000, 150, ""),
-        ("2026-06-15", "Run", 35, 5500, 260, ""),
-        ("2026-06-16", "Gym", 50, 7000, 340, "Leg day"),
-        ("2026-06-17", "Run", 30, 4800, 220, ""),
-        ("2026-06-19", "Gym", 55, 7500, 370, "Back day"),
-        ("2026-06-20", "Yoga", 40, 2000, 145, ""),
-        ("2026-06-21", "Run", 25, 4000, 190, ""),
-        ("2026-06-22", "Gym", 45, 6000, 300, "Chest day"),
-        ("2026-06-23", "Run", 30, 5000, 240, ""),
+        ("2026-07-01", "Push", 60, 4500, 350, "Chest focused"),
+        ("2026-07-02", "Pull", 55, 4000, 320, "Back focused"),
+        ("2026-07-03", "Legs", 65, 5000, 400, "Quad focused"),
+        ("2026-07-05", "Upper", 60, 4500, 360, ""),
+        ("2026-07-06", "Lower", 60, 5000, 380, ""),
+        ("2026-07-07", "Push", 60, 4600, 355, ""),
+        ("2026-07-08", "Pull", 55, 4100, 325, ""),
+        ("2026-07-09", "Legs", 65, 5100, 405, "Heavy squats"),
+        ("2026-07-10", "Upper", 60, 4500, 360, ""),
+        ("2026-07-11", "Lower", 60, 5000, 375, ""),
+        ("2026-07-12", "Push", 60, 4700, 360, ""),
+        ("2026-07-13", "Pull", 55, 4200, 330, ""),
+        ("2026-07-14", "Legs", 65, 5200, 410, ""),
+        ("2026-07-15", "Upper", 60, 4600, 365, ""),
+        ("2026-07-16", "Lower", 60, 5100, 380, ""),
+        ("2026-07-17", "Push", 60, 4800, 365, ""),
+        ("2026-07-18", "Pull", 55, 4300, 335, ""),
+        ("2026-07-19", "Legs", 65, 5300, 415, ""),
+        ("2026-07-20", "Upper", 60, 4700, 370, ""),
+        ("2026-07-21", "Lower", 60, 5200, 385, ""),
     ]
 
     cursor.executemany("""
@@ -35,13 +39,31 @@ def seed_data():
     """, workouts)
 
     exercises = [
-        ("Push-ups", "Monday", 20),
-        ("Squats", "Monday", 15),
-        ("Plank", "Monday", 60),
-        ("Pull-ups", "Wednesday", 10),
-        ("Lunges", "Wednesday", 15),
-        ("Crunches", "Friday", 20),
-        ("Burpees", "Friday", 10),
+        ("Bench Press", "Monday", 10),
+        ("Incline Dumbbell Press", "Monday", 12),
+        ("Shoulder Press", "Monday", 10),
+        ("Lateral Raises", "Monday", 15),
+        ("Tricep Pushdown", "Monday", 15),
+        ("Pull-ups", "Tuesday", 10),
+        ("Barbell Row", "Tuesday", 10),
+        ("Seated Cable Row", "Tuesday", 12),
+        ("Face Pulls", "Tuesday", 15),
+        ("Bicep Curls", "Tuesday", 12),
+        ("Squats", "Wednesday", 10),
+        ("Leg Press", "Wednesday", 12),
+        ("Romanian Deadlift", "Wednesday", 10),
+        ("Leg Curl", "Wednesday", 12),
+        ("Calf Raises", "Wednesday", 20),
+        ("Incline Bench Press", "Friday", 10),
+        ("Lat Pulldown", "Friday", 12),
+        ("Dumbbell Shoulder Press", "Friday", 10),
+        ("Cable Row", "Friday", 12),
+        ("Hammer Curls", "Friday", 12),
+        ("Front Squats", "Saturday", 10),
+        ("Bulgarian Split Squat", "Saturday", 10),
+        ("Leg Extension", "Saturday", 12),
+        ("Lying Leg Curl", "Saturday", 12),
+        ("Standing Calf Raises", "Saturday", 20),
     ]
 
     cursor.executemany("""
